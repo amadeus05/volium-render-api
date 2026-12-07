@@ -11,3 +11,4 @@ export { DetectLiquiditySweeps } from "./detect-liquidity-sweeps.ts";
 export { DetectInternalSweeps } from "./detect-internal-sweeps.ts";
 export { TradeProfile } from "./trade-profile.ts";
 export { SessionEvents } from "./session-events.ts";
+export { replaySessionEvents, verifySessionEventLog } from "./replay-session-events.ts";

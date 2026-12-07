@@ -511,12 +511,25 @@ test("на график: одна свеча сняла несколько ха�
 });
 
 test("на график: сессия — не больше одного BSL и одного SSL", () => {
-  const sessionSsl = new LiquiditySweep("Tokyo", "London", SweepSide.Low, 77000, 1, 2, "session");
-  const sessionBsl = new LiquiditySweep("Tokyo", "London", SweepSide.High, 78000, 3, 4, "session");
-  const innerSsl = new LiquiditySweep("Tokyo", "London", SweepSide.Low, 77200, 5, 9, "internal");
-  const innerBsl = new LiquiditySweep("Tokyo", "London", SweepSide.High, 77800, 6, 9, "internal");
+  const sessionSsl = new LiquiditySweep("Tokyo", "London", SweepSide.Low, 77000, 1, 2, "session", 100);
+  const sessionBsl = new LiquiditySweep("Tokyo", "London", SweepSide.High, 78000, 3, 4, "session", 100);
+  const innerSsl = new LiquiditySweep("Tokyo", "London", SweepSide.Low, 77200, 5, 9, "internal", 100);
+  const innerBsl = new LiquiditySweep("Tokyo", "London", SweepSide.High, 77800, 6, 9, "internal", 100);
   assert.deepEqual(sessionPoolSweeps([sessionSsl, sessionBsl, innerSsl, innerBsl], 9), [
     sessionSsl,
     sessionBsl,
+  ]);
+});
+
+test("на график: у каждой коробки свои BSL/SSL, дни не схлопываются", () => {
+  const day1Ssl = new LiquiditySweep("Tokyo", "London", SweepSide.Low, 77000, 1, 2, "session", 100);
+  const day1Bsl = new LiquiditySweep("Tokyo", "London", SweepSide.High, 78000, 3, 4, "session", 100);
+  const day2Ssl = new LiquiditySweep("Tokyo", "London", SweepSide.Low, 76000, 10, 20, "session", 200);
+  const day2Bsl = new LiquiditySweep("Tokyo", "London", SweepSide.High, 79000, 11, 21, "session", 200);
+  assert.deepEqual(sessionPoolSweeps([day1Ssl, day1Bsl, day2Ssl, day2Bsl]), [
+    day1Ssl,
+    day1Bsl,
+    day2Ssl,
+    day2Bsl,
   ]);
 });

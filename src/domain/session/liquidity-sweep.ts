@@ -11,13 +11,14 @@ export class LiquiditySweep {
     public readonly fromBarTime: number,
     public readonly sweepBarTime: number,
     public readonly pool: LiquidityPool = "session",
+    public readonly fromWinStart = 0,
   ) {}
 }
 
 /**
- * На графике: сессионный пул всегда (хай/лой коробки).
+ * На графике: сессионный пул всегда (хай/лой каждой коробки).
  * Внутреннюю качель — только если сняла текущая свеча.
- * На сессию не больше одной стрелки сверху и одной снизу: самый высокий BSL / самый низкий SSL.
+ * На одну коробку не больше одной стрелки сверху и одной снизу.
  */
 export function sessionPoolSweeps(sweeps: LiquiditySweep[], lastBarTime?: number): LiquiditySweep[] {
   const visible = sweeps.filter((sweep) => {
@@ -29,7 +30,7 @@ export function sessionPoolSweeps(sweeps: LiquiditySweep[], lastBarTime?: number
 
   const extreme = new Map<string, LiquiditySweep>();
   for (const sweep of visible) {
-    const key = `${sweep.fromSession}:${sweep.side}`;
+    const key = `${sweep.fromSession}:${sweep.fromWinStart}:${sweep.side}`;
     const current = extreme.get(key);
     if (current == null || moreExtreme(sweep, current)) {
       extreme.set(key, sweep);

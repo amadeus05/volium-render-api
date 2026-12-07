@@ -77,6 +77,7 @@ function firstTake(candles: Candle[], boxes: SessionBox[], swing: Swing): Liquid
       swing.barTime,
       candle.openTime,
       "internal",
+      swing.box.winStart,
     );
   }
   return null;

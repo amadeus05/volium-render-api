@@ -64,6 +64,8 @@ export class DetectLiquiditySweeps {
             fromBox.high,
             fromBox.highTime,
             candle.openTime,
+            "session",
+            fromBox.winStart,
           ),
         );
         tookHigh = true;
@@ -78,6 +80,8 @@ export class DetectLiquiditySweeps {
             fromBox.low,
             fromBox.lowTime,
             candle.openTime,
+            "session",
+            fromBox.winStart,
           ),
         );
         tookLow = true;
